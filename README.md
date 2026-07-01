@@ -48,3 +48,22 @@ docker run --rm -it -p 1313:1313 --user $(id -u):$(id -g) -v $PWD:/coopvpn -w /c
 ```
 
 Rsync is the magic tool for this, /var/www/html/
+
+## But, where does the code live?
+
+I'm assuming you already cloned the repository locally. You want to compare github and
+the gitlab kindly hosted by the Riseup Collective, make sure they're sharing content.
+
+Move to the source directory. Then:
+
+```
+➜  CoopVPN git:(main) git remote add github git@github.com:CoopVPN/CoopVPN.git
+➜  CoopVPN git:(main) git remote add 0xacab git@0xacab.org:coopvpn/CoopVPN.git
+➜  CoopVPN git:(main) git fetch
+➜  CoopVPN git:(main) git checkout -b 0xacab/main 
+Switched to a new branch '0xacab/main'
+➜  CoopVPN git:(0xacab/main) git checkout -b 'update_readme'
+Switched to a new branch 'update_readme'
+```
+
+Code, write, commit, merge
